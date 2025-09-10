@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wanna Play?</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #111;
+      color: white;
+    }
+
+    .container-1, .container-2 {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    h1 {
+      margin-bottom: 50px;
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    button {
+      width: 10rem;
+      margin: 1rem 10px;
+      padding: 1rem 2rem;
+      font-size: 1.4rem;
+      border-radius: 30px;
+      border: 2px solid white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yes-btn {
+      background-color: hsl(121, 56%, 47%);
+      color: white;
+    }
+
+    #yes-btn:hover {
+      background-color: hsl(121, 56%, 37%);
+    }
+
+    #no-btn {
+      background-color: hsl(0, 89%, 62%);
+      color: white;
+      position: relative;
+    }
+
+    #no-btn:hover {
+      background-color: hsl(0, 89%, 52%);
+    }
+
+    /* تصغير الأزرار على الشاشات الصغيرة */
+    @media (max-width: 600px) {
+      button {
+        width: 8rem;
+        padding: 0.8rem 1.5rem;
+        font-size: 1.2rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+        margin-bottom: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container-1">
+    <h1>do you love me ?</h1>
+    <div class="buttons">
+      <button id="yes-btn">Yes</button>
+      <button id="no-btn">No</button>
+    </div>
+  </div>
+
+  <div class="container-2 hidden">
+    <h1>i love you too  ❤️</h1>
+  </div>
+
+  <script>
+    const noButton = document.getElementById("no-btn");
+    const yesButton = document.getElementById("yes-btn");
+    const container1 = document.querySelector(".container-1");
+    const container2 = document.querySelector(".container-2");
+
+    function moveButton() {
+      const x = Math.floor(Math.random() * (window.innerWidth - noButton.offsetWidth));
+      const y = Math.floor(Math.random() * (window.innerHeight - noButton.offsetHeight));
+      noButton.style.position = "absolute";
+      noButton.style.left = x + "px";
+      noButton.style.top = y + "px";
+    }
+
+    // زر "No" يهرب على الماوس
+    noButton.addEventListener("mouseover", moveButton);
+
+    // زر "No" يهرب على اللمس (الجوال)
+    noButton.addEventListener("touchstart", moveButton);
+
+    // زر "Yes" يظهر container-2
+    yesButton.addEventListener("click", () => {
+      container1.classList.add("hidden");       // يخفي container-1
+      container2.classList.remove("hidden");    // يظهر container-2
+    });
+  </script>
+
+</body>
+</html>
